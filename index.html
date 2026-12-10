@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PokeMMO THE POTENTIAL PLUS ROUTE Guide</title>
+<style>
+:root {
+  --bg:#101722; --panel:#1b2737; --panel2:#243348;
+  --text:#edf3fc; --muted:#a9b8ca;
+  --blue:#64a8ff; --green:#50d69b;
+  --orange:#ffb45e; --border:#35465b;
+  --type-fire:#f08030; --type-water:#6890f0; --type-fairy:#ee99ac;
+  --type-flying:#a890f0; --type-dragon:#7038f8; --type-ground:#e0c068;
+  --type-poison:#a040a0; --type-ice:#98d8d8;
+  --type-normal:#a8a878; --type-electric:#f8d030; --type-dark:#705848;
+  --type-rock:#b8a038; --type-grass:#78c850; --type-psychic:#f85888;
+  --type-bug:#a8b820; --type-fighting:#c03028; --type-ghost:#705898;
+  --type-steel:#b8b8d0;
+}
+* {box-sizing:border-box}
+body {
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:Arial,sans-serif;line-height:1.35;
+  font-size:14pt;font-weight:700;
+}
+header {
+  padding:18px 16px;text-align:center;
+  background:linear-gradient(130deg,#172c49,#263d60);
+}
+header h1 {font-size:26pt;margin:0}
+header p {color:#c3d4e9;font-size:14pt;margin:4px 0 6px;}
+header p.credit {margin:6px 0 0 0;}
+header p.credit a {color:#9cc9ff;}
+nav {
+  position:sticky;top:0;background:#172334;
+  padding:6px 10px;display:flex;gap:6px;
+  overflow-x:auto;z-index:5;
+  align-items:flex-start;
+}
+nav a {
+  color:white;text-decoration:none;white-space:nowrap;
+  padding:3px 10px;background:var(--panel2);
+  border-radius:7px;font-size:14pt;font-weight:700;
+}
+main {max-width:1200px;margin:auto;padding:10px 14px}
+section {margin:16px 0;scroll-margin-top:50px}
+h2 {border-bottom:1px solid var(--border);padding-bottom:4px;margin:0 0 8px 0;font-size:20pt;}
+#kanto > h2, #hoenn > h2, #sinnoh > h2, #johto > h2, #unova > h2 {
+  background:linear-gradient(90deg,#2b4a73,#1b2737);
+  border-left:6px solid var(--blue);
+  border-bottom:none;
+  border-radius:8px;
+  padding:4px 14px;
+  margin:0 0 10px 0;
+  font-size:22pt;
+  letter-spacing:2px;
+  text-transform:uppercase;
+}
+h3 {color:var(--blue);font-size:16pt;}
+.card {
+  background:var(--panel);padding:10px 12px;
+  border:1px solid var(--border);
+  border-radius:10px;margin:8px 0;
+}
+.card p {margin:4px 0;}
+.team-link {margin:0 0 8px 0;}
+.team {
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+  gap:8px;
+}
+.team .card {margin:0;}
+.team-card {border-top:5px solid var(--pokemon-type);}
+.team-card-header {
+  display:flex;flex-direction:column;align-items:center;text-align:center;
+  margin-bottom:6px;
+}
+.team-card-header h3 {
+  color:var(--pokemon-type);
+  margin:0 0 2px 0;
+  font-size:17pt;
+}
+.team-card-header .pokemon-icon {
+  width:44pt;height:44pt;object-fit:contain;margin-bottom:2px;
+}
+.team-moveset-box {
+  width:100%;
+  background:var(--panel2);
+  border:1px solid var(--border);
+  border-radius:8px;
+  padding:4px 8px;
+  margin-bottom:6px;
+  text-align:center;
+  line-height:1.5;
+}
+.team-meta-badges {
+  display:flex;flex-wrap:wrap;justify-content:center;gap:4px;margin-bottom:4px;
+}
+.team-stats p {
+  margin:2px 0;
+  font-size:14pt;
+}
+.type-label {display:inline-block;padding:1px 10px;border-radius:999px;
+  font-size:14pt;font-weight:700;color:#101722;background:var(--pokemon-type);}
+.type-fire {--pokemon-type:var(--type-fire);}
+.type-water {--pokemon-type:var(--type-water);}
+.type-fairy {--pokemon-type:var(--type-fairy);}
+.type-flying {--pokemon-type:var(--type-flying);}
+.type-dragon {--pokemon-type:var(--type-dragon);}
+.type-ground {--pokemon-type:var(--type-ground);}
+.type-poison {--pokemon-type:var(--type-poison);}
+.type-ice {--pokemon-type:var(--type-ice);}
+.type-normal {--pokemon-type:var(--type-normal);}
+.type-electric {--pokemon-type:var(--type-electric);}
+.type-dark {--pokemon-type:var(--type-dark);}
+.type-rock {--pokemon-type:var(--type-rock);}
+.type-grass {--pokemon-type:var(--type-grass);}
+.type-psychic {--pokemon-type:var(--type-psychic);}
+.type-bug {--pokemon-type:var(--type-bug);}
+.type-fighting {--pokemon-type:var(--type-fighting);}
+.type-ghost {--pokemon-type:var(--type-ghost);}
+.type-steel {--pokemon-type:var(--type-steel);}
+
+.skill {
+  display:inline-block;padding:0 6px;margin:1px 0;border-radius:5px;
+  color:#101722;font-weight:700;font-size:14pt;
+  background:var(--skill-color);white-space:normal;vertical-align:middle;
+}
+.move-unit {
+  display:inline-flex;flex-direction:column;align-items:center;
+  vertical-align:middle;margin:1px 3px;
+}
+.move-owner-icon {
+  width:28pt;height:28pt;margin-top:0;object-fit:contain;display:block;
+}
+.pokemon-unit {
+  display:inline-flex;flex-direction:column;align-items:center;
+  vertical-align:middle;margin:1px 3px;
+}
+.pokemon-name {
+  display:inline-block;padding:0 6px;border-radius:4px;
+  color:#101722;font-weight:700;font-size:14pt;
+  background:var(--pokemon-color);line-height:1.3;
+}
+.pokemon-unit .pokemon-icon {
+  width:34pt;height:34pt;margin-top:1px;object-fit:contain;display:block;
+}
+.town-map-img {
+  display:block;
+  height:115pt;
+  width:auto;
+  max-width:100%;
+  object-fit:contain;
+  margin-bottom:4px;
+  border-radius:8px;
+}
+.badge {
+  display:inline-block;padding:1px 10px;
+  border-radius:5px;font-size:14pt;font-weight:700;
+  background:#29456b;color:#a9d0ff;
+}
+.requirement {background:#542f26;color:#ffb49a}
+.optional-badge {background:#7a4b26;color:#ffe2c2}
+.gym {margin:8px 0;}
+.gym h3 {margin:0 0 2px 0;}
+details.gym > summary {
+  cursor:pointer;
+  list-style:none;
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:8px;
+}
+details.gym > summary::-webkit-details-marker {display:none;}
+details.gym > summary::before {content:"▶";color:var(--blue);font-size:12pt;}
+details.gym[open] > summary::before {content:"▼";}
+details.gym > summary h3 {margin:0;}
+details.gym > summary .header-note {margin:0;}
+details.gym[open] > summary {margin-bottom:6px;}
+.header-note {
+  color:#ffcf8b;
+  font-size:14pt;
+  margin:0 0 4px 0;
+}
+.content {padding:2px 0 0 0}
+.walkthrough-lines {
+  display:flex;
+  flex-direction:column;
+  gap:5px;
+  color:#d7e3f3;
+  font-size:14pt;
+  font-weight:700;
+}
+.wt-line {
+  line-height:1.35;
+}
+.wt-lead {
+  padding:4px 10px;
+  background:#162231;
+  border-left:4px solid var(--blue);
+  border-radius:6px;
+}
+.wt-indent-1 {
+  margin-left:14px;
+  padding-left:8px;
+  border-left:3px solid #3c5473;
+}
+.wt-indent-2 {
+  margin-left:30px;
+  padding-left:8px;
+  border-left:3px solid #52739c;
+}
+.wt-indent-3 {
+  margin-left:46px;
+  padding-left:8px;
+  border-left:3px solid #6b91c2;
+}
+.vs-grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(min(360px,100%),1fr));
+  gap:8px;
+}
+.vs-group {
+  display:flex;
+  flex-direction:column;
+  gap:4px;
+  padding:5px 8px;
+  border-radius:8px;
+  min-width:0;
+}
+.vs-a {background:#1d3b4f;}
+.vs-b {background:#3a2f4d;}
+.vs-chili {background:#4a1f22;border-left:5px solid #e8484f;}
+.vs-cilan {background:#1f4025;border-left:5px solid #50c878;}
+.vs-cress {background:#1d3358;border-left:5px solid #4a90f0;}
+.trainer-tag {
+  display:inline-block;
+  color:#101722;
+  padding:0 8px;
+  border-radius:5px;
+}
+.trainer-Chili {background:#e8484f;}
+.trainer-Cilan {background:#50c878;}
+.trainer-Cress {background:#4a90f0;}
+.trial-tag {
+  display:inline-block;
+  background:#ffd447;
+  color:#101722;
+  padding:0 8px;
+  border-radius:5px;
+  letter-spacing:1px;
+}
+.heal-highlight {
+  display:inline-block;
+  background:#50d69b;
+  color:#101722;
+  padding:0 8px;
+  border-radius:6px;
+  font-weight:700;
+  font-size:14pt;
+}
+.heal-highlight u, .x-item-underline {
+  text-decoration:underline;
+  text-decoration-thickness:2px;
+  text-underline-offset:3px;
+}
+.x-item {
+  display:inline-block;
+  padding:0 6px;
+  border-radius:5px;
+  color:#101722;
+  background:var(--x-color);
+  text-decoration:underline;
+  text-decoration-thickness:2px;
+  text-underline-offset:3px;
+}
+.channel-highlight {
+  display:inline-block;
+  background:#b48cff;
+  color:#101722;
+  padding:0 8px;
+  border-radius:6px;
+  font-weight:700;
+  font-size:14pt;
+}
+.if-badge {
+  display:inline-block;
+  background:#ffb45e;
+  color:#101722;
+  padding:0 8px;
+  border-radius:5px;
+  margin-right:4px;
+}
+.then-arrow {color:#ffb45e;margin:0 4px;}
+.wt-if {border-left-color:#ffb45e !important;}
+footer {text-align:center;color:var(--muted);padding:14px;font-size:14pt;}
+a {color:var(--blue)}
+@media(max-width:600px) {
+ header h1 {font-size:20pt}
+ main {padding:8px}
+ .wt-indent-1 {margin-left:8px;}
+ .wt-indent-2 {margin-left:20px;}
+ .wt-indent-3 {margin-left:32px;}
+}
+</style>
+</head>
+<body>
+
+<header>
+<h1>POKEMMO THE POTENTIAL PLUS ROUTE</h1>
+<p>Complete Gym Rerun Guide · 5 Regions · 6 Pokémon</p>
+<span class="badge">THE POTENTIAL PLUS ROUTE EDITION</span>
+<p class="credit">Credit: <a href="https://docs.google.com/document/d/1XnFfsSVh1x5sEBLzvkletNfBuKY5ymSL_UHKNjoDaeE/edit?pli=1&tab=t.0" target="_blank" rel="noopener">6 Pillars Gym rerun strategy</a></p>
+</header>
+
+<nav>
+<a href="#team">Team</a>
+<a href="#hoenn">Hoenn</a>
+<a href="#kanto">Kanto</a>
+<a href="#sinnoh">Sinnoh</a>
+<a href="#johto">Johto</a>
+<a href="#unova">Unova</a>
+</nav>
+
+<main>
+
+<section>
+<h2>Run requirements</h2>
+<div class="card">
+<span class="badge requirement">Important</span>
+<p>Requires Fly Ocarina or Azalea.</p>
+<p>Garchomp requires Lonely Nature for certain gym strategies.</p>
+</div>
+</section>
+
+<section id="team">
+<h2>Recommended Pokémon Team</h2>
+<p class="team-link"><a href="https://pokepast.es/dcda33b71a76e596" target="_blank" rel="noopener">Pokepaste</a></p>
+<div class="team" id="teamCards"></div>
+</section>
+
+<section id="hoenn">
+<h2>Hoenn</h2>
+<div id="hoennList"></div>
+</section>
+
+<section id="kanto">
+<h2>Kanto</h2>
+<div id="kantoList"></div>
+</section>
+
+<section id="sinnoh">
+<h2>Sinnoh</h2>
+<div id="sinnohList"></div>
+</section>
+
+<section id="johto">
+<h2>Johto</h2>
+<div id="johtoList"></div>
+</section>
+
+<section id="unova">
+<h2>Unova</h2>
+<div id="unovaList"></div>
+</section>
+
+</main>
+
+<footer>
+PokeMMO THE POTENTIAL PLUS ROUTE Guide · Personal Strategy Reference
+</footer>
+
+<script>
+const team = [
+["Typhlosion","Fire","type-fire","Choice Specs","Blaze","Modest",
+"252 SpA / 4 SpD / 252 Spe",
+"X HP / X Atk / X Def / 31 SpA / X SpD / 31 Spe",
+"Eruption · Swift · Incinerate · Cut"],
+["Blastoise","Water","type-water","Choice Scarf","Torrent","Mild",
+"252 SpA / 4 SpD / 252 Spe",
+"25- HP / X Atk / 25- Def / 31 SpA / X SpD / 31 Spe",
+"Water Spout · Blizzard^Blastoise · Surf · Fake Out"],
+["Togekiss","Fairy · Flying","type-fairy","Choice Specs","Hustle","Modest",
+"252 SpA / 4 SpD / 252 Spe",
+"X HP / X Atk / X Def / 31 SpA / X SpD / 31 Spe",
+"Hyper Voice · Flamethrower · Shock Wave · Helping Hand"],
+["Garchomp","Dragon · Ground","type-dragon","Choice Band","Sand Veil","Lonely",
+"252 Atk / 24 SpD / 232 Spe",
+"8- HP / 31 Atk / 8- Def / X SpA / X SpD / 31 Spe",
+"Earthquake · Dragon Claw · Sunny Day · Incinerate^Garchomp"],
+["Weezing","Poison","type-poison","Choice Band","Neutralizing Gas","Adamant",
+"252 Atk / 4 SpD / 252 Spe",
+"X HP / 31 Atk / X Def / X SpA / X SpD / 31 Spe",
+"Explosion · Assurance · Incinerate^Weezing · Rain Dance"],
+["Vanilluxe","Ice","type-ice","Choice Scarf","Snow Warning","Modest",
+"4 HP / 252 SpA / 252 Spe",
+"28+ HP / X Atk / 28+ Def / 31 SpA / X SpD / 31 Spe",
+"Blizzard · Ice Beam · Hyper Voice^Vanilluxe"]
+];
+
+const typeColors = {
+  Fire:"#f08030", Water:"#6890f0", Fairy:"#ee99ac", Flying:"#a890f0",
+  Dragon:"#7038f8", Ground:"#e0c068", Poison:"#a040a0", Ice:"#98d8d8",
+  Normal:"#a8a878", Electric:"#f8d030", Dark:"#705848", Rock:"#b8a038",
+  Grass:"#78c850", Psychic:"#f85888", Bug:"#a8b820", Fighting:"#c03028",
+  Ghost:"#705898", Steel:"#b8b8d0"
+};
+
+const moveTypes = {
+  "Eruption":"Fire","Incinerate":"Fire","Flamethrower":"Fire","Sunny Day":"Fire",
+  "Water Spout":"Water","Surf":"Water","Rain Dance":"Water",
+  "Blizzard":"Ice","Ice Beam":"Ice",
+  "Earthquake":"Ground",
+  "Dragon Claw":"Dragon",
+  "Shock Wave":"Electric",
+  "Assurance":"Poison",
+  "Explosion":"Poison",
+  "Hyper Voice":"Fairy",
+  "Swift":"Normal","Cut":"Normal","Fake Out":"Water","Helping Hand":"Normal"
+};
+
+/* Default Pokémon for each move (its gif is shown under the move).
+   To override a single occurrence, add ^PokemonName right after the move in the text,
+   e.g. "Incinerate^Garchomp". The ^PokemonName marker is hidden when displayed.
+   Hyper Voice used by Vanilluxe (Hyper Voice^Vanilluxe) is shown in the Ice color.
+   X items work the same way: "X.Special^Blastoise" colors the item by that Pokémon's type. */
+const moveDefaultOwner = {
+  "Eruption":"Typhlosion","Swift":"Typhlosion","Incinerate":"Typhlosion","Cut":"Typhlosion",
+  "Water Spout":"Blastoise","Surf":"Blastoise","Fake Out":"Blastoise",
+  "Hyper Voice":"Togekiss","Flamethrower":"Togekiss","Shock Wave":"Togekiss","Helping Hand":"Togekiss",
+  "Earthquake":"Garchomp","Dragon Claw":"Garchomp","Sunny Day":"Garchomp",
+  "Explosion":"Weezing","Assurance":"Weezing","Rain Dance":"Weezing",
+  "Blizzard":"Vanilluxe","Ice Beam":"Vanilluxe"
+};
+
+const pokemonTypes = {
+  Typhlosion:"Fire", Blastoise:"Water", Togekiss:"Fairy",
+  Garchomp:"Dragon", Weezing:"Poison", Vanilluxe:"Ice",
+  Arcanine:"Fire", Charizard:"Fire", Flareon:"Fire", Moltres:"Fire",
+  Infernape:"Fire", Ninetales:"Fire", Emboar:"Fire", Houndoom:"Fire",
+  Politoed:"Water", Swampert:"Water", Ludicolo:"Water", Gyarados:"Water",
+  Lapras:"Water", Mantine:"Water", Lanturn:"Water", Floatzel:"Water",
+  Samurott:"Water", Sharpedo:"Water",
+  Blissey:"Normal", Chansey:"Normal", Stantler:"Normal", Spinda:"Normal",
+  Kecleon:"Normal", Swellow:"Normal", Pidgeot:"Normal", Unfezant:"Normal",
+  Slaking:"Normal",
+  Victreebel:"Grass", Roserade:"Grass", Whimsicott:"Grass", Leavanny:"Grass",
+  Torterra:"Grass",
+  Espeon:"Psychic", Wobbuffet:"Psychic",
+  Golem:"Rock", Aerodactyl:"Rock", Probopass:"Rock", Tyranitar:"Rock",
+  Cradily:"Rock",
+  Toxicroak:"Poison",
+  Jolteon:"Electric", Zebstrika:"Electric", Galvantula:"Electric", Emolga:"Electric",
+  Mienshao:"Fighting", Hitmonchan:"Fighting", Hariyama:"Fighting",
+  Excadrill:"Ground",
+  Granbull:"Fairy",
+  Metagross:"Steel", Scizor:"Steel",
+  Zapdos:"Electric",
+  Scyther:"Bug", Ledian:"Bug", Beedrill:"Bug", Shuckle:"Bug",
+  Articuno:"Ice", Walrein:"Ice", Froslass:"Ice", Glalie:"Ice", Mamoswine:"Ice",
+  Sableye:"Ghost"
+};
+
+function handleImgFallback(img, baseName, extList) {
+  let step = parseInt(img.dataset.step || "0", 10);
+  if (step < extList.length) {
+    const ext = extList[step];
+    const file = (step % 2 === 1) ? baseName.toLowerCase() : baseName;
+    img.dataset.step = String(step + 1);
+    img.src = "images/" + file + "." + ext;
+  } else {
+    img.style.display = "none";
+  }
+}
+
+function typeStyle(type, variable) {
+  const v = variable || "--skill-color";
+  return v + ":" + (typeColors[type] || typeColors.Normal);
+}
+
+function escapeRegExp(str) {
+  return str.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
+function underlineXItems(htmlText) {
+  return htmlText.replace(/\b(X\.[A-Za-z]+)/g, '<span class="x-item-underline">$1</span>');
+}
+
+function renderMove(name, ownerOverride, showGif) {
+  const owner = ownerOverride || moveDefaultOwner[name] || "";
+  let colorType = moveTypes[name];
+  if (name === "Hyper Voice" && owner === "Vanilluxe") colorType = "Ice";
+
+  const skill = '<span class="skill" style="' + typeStyle(colorType, "--skill-color") + '" title="' +
+    colorType + ' type' + (owner ? ' · ' + owner : '') + '">' + name + '</span>';
+
+  if (!showGif || !owner) return skill;
+
+  return '<span class="move-unit">' + skill +
+    '<img src="images/' + owner + '.gif" alt="' + owner + '" title="' + owner + '" class="move-owner-icon" data-step="0" onerror="handleImgFallback(this, \'' + owner + '\', [\'gif\',\'png\',\'png\'])">' +
+  '</span>';
+}
+
+function renderPokemon(name) {
+  return '<span class="pokemon-unit">' +
+    '<span class="pokemon-name" style="' + typeStyle(pokemonTypes[name], "--pokemon-color") + '" title="' + pokemonTypes[name] + ' type">' + name + '</span>' +
+    '<img src="images/' + name + '.gif" alt="' + name + '" class="pokemon-icon" data-step="0" onerror="handleImgFallback(this, \'' + name + '\', [\'gif\',\'png\',\'png\'])">' +
+  '</span>';
+}
+
+function renderXItem(name, owner) {
+  if (!owner || !pokemonTypes[owner]) {
+    return '<span class="x-item-underline">' + name + '</span>';
+  }
+  const t = pokemonTypes[owner];
+  return '<span class="x-item" style="--x-color:' + typeColors[t] + '" title="Uses ' + owner + '\'s turn">' + name + '</span>';
+}
+
+function highlightLineTokens(text, showMoveGifs) {
+  const showGif = (showMoveGifs !== false);
+  const allTokens = Object.keys(moveTypes).concat(Object.keys(pokemonTypes))
+    .sort(function(a, b) { return b.length - a.length; })
+    .map(escapeRegExp);
+  const pattern = new RegExp(
+    "\\b(X\\.[A-Za-z]+)(?:\\^([A-Za-z]+))?|\\b(" + allTokens.join("|") + ")\\b(?:\\^([A-Za-z]+))?", "g");
+
+  let out = "";
+  let last = 0;
+  let m;
+  while ((m = pattern.exec(text)) !== null) {
+    out += text.slice(last, m.index);
+    if (m[1]) {
+      out += renderXItem(m[1], m[2]);
+    } else if (moveTypes[m[3]]) {
+      out += renderMove(m[3], m[4], showGif);
+    } else {
+      out += renderPokemon(m[3]);
+    }
+    last = pattern.lastIndex;
+  }
+  out += text.slice(last);
+  return out;
+}
+
+function formatWalkthrough(text) {
+  const lines = text.split("\n");
+  let html = "";
+  let inGroup = false;
+  let inGrid = false;
+  let vsCount = 0;
+
+  lines.forEach(function(rawLine) {
+    const trimmed = rawLine.trim();
+    if (!trimmed) return;
+
+    let indentClass = "";
+    let level = 0;
+    if (/^Lead\b/i.test(trimmed)) {
+      indentClass = "wt-lead";
+    } else if (/^\t\t\t/.test(rawLine)) {
+      indentClass = "wt-indent-3";
+      level = 3;
+    } else if (/^\t\t/.test(rawLine)) {
+      indentClass = "wt-indent-2";
+      level = 2;
+    } else if (/^\t/.test(rawLine)) {
+      indentClass = "wt-indent-1";
+      level = 1;
+    }
+
+    // A "vs." line at the first indent level starts a new container.
+    // Consecutive containers share one side-by-side grid. Deeper-indented lines
+    // stay inside their container; any other first-level line closes the grid.
+    // Striaton's Chili / Cilan / Cress get their own type colors; every other
+    // block alternates teal and purple.
+    const isVs = level === 1 && /^vs\./i.test(trimmed);
+    if (isVs) {
+      if (inGroup) html += "</div>";
+      if (!inGrid) { html += '<div class="vs-grid">'; inGrid = true; }
+      let vsClass;
+      if (/^vs\.\s*Chili\b/i.test(trimmed)) vsClass = "vs-chili";
+      else if (/^vs\.\s*Cilan\b/i.test(trimmed)) vsClass = "vs-cilan";
+      else if (/^vs\.\s*Cress\b/i.test(trimmed)) vsClass = "vs-cress";
+      else { vsClass = (vsCount % 2 === 0 ? "vs-a" : "vs-b"); vsCount++; }
+      html += '<div class="vs-group ' + vsClass + '">';
+      inGroup = true;
+    } else if (level <= 1) {
+      if (inGroup) { html += "</div>"; inGroup = false; }
+      if (inGrid) { html += "</div>"; inGrid = false; }
+    }
+
+    if (/\bchange channel\b/i.test(trimmed)) {
+      html += '<div class="wt-line ' + indentClass + '"><span class="channel-highlight">' + trimmed + '</span></div>';
+    } else if (/\bheal\b/i.test(trimmed)) {
+      const healHtml = underlineXItems(trimmed).replace(/\b(chipped|fainted)\b/gi, "<u>$1</u>");
+      html += '<div class="wt-line ' + indentClass + '"><span class="heal-highlight">' + healHtml + '</span></div>';
+    } else {
+      const ifMatch = trimmed.match(/^If\s+(.+?),\s*(.+)$/i);
+      if (ifMatch) {
+        html += '<div class="wt-line wt-if ' + indentClass + '">' +
+          '<span class="if-badge">IF</span> ' + highlightLineTokens(ifMatch[1], true) +
+          ' <span class="then-arrow">→</span> ' + highlightLineTokens(ifMatch[2], true) +
+        '</div>';
+      } else if (/^If\s/i.test(trimmed)) {
+        html += '<div class="wt-line wt-if ' + indentClass + '">' +
+          '<span class="if-badge">IF</span> ' + highlightLineTokens(trimmed.replace(/^If\s+/i, ""), true) +
+        '</div>';
+      } else {
+        let lineHtml = highlightLineTokens(trimmed, true);
+        lineHtml = lineHtml.replace(/^vs\. (Chili|Cilan|Cress)\b/, 'vs. <span class="trainer-tag trainer-$1">$1</span>');
+        lineHtml = lineHtml.replace(/^vs\. TRIAL\b/, 'vs. <span class="trial-tag">TRIAL</span>');
+        html += '<div class="wt-line ' + indentClass + '">' + lineHtml + '</div>';
+      }
+    }
+  });
+
+  if (inGroup) html += "</div>";
+  if (inGrid) html += "</div>";
+  return '<div class="walkthrough-lines">' + html + '</div>';
+}
+
+document.getElementById("teamCards").innerHTML =
+team.map(function(p) {
+  return '<div class="card team-card ' + p[2] + '">' +
+    '<div class="team-card-header">' +
+      '<h3>' + p[0] + '</h3>' +
+      '<img src="images/' + p[0] + '.gif" alt="' + p[0] + '" class="pokemon-icon" data-step="0" onerror="handleImgFallback(this, \'' + p[0] + '\', [\'gif\',\'png\',\'png\'])">' +
+    '</div>' +
+    '<div class="team-moveset-box">' + highlightLineTokens(p[8], false) + '</div>' +
+    '<div class="team-meta-badges">' +
+      p[1].split(" · ").map(function(t) {
+        return '<span class="type-label type-' + t.toLowerCase() + '">' + t + '</span>';
+      }).join("") +
+      '<span class="badge">' + p[3] + '</span>' +
+    '</div>' +
+    '<div class="team-stats">' +
+      '<p>Ability: ' + p[4] + '<br>Nature: ' + p[5] + '</p>' +
+      '<p>EVs: ' + p[6] + '</p>' +
+      '<p>IVs: ' + p[7] + '</p>' +
+    '</div>' +
+  '</div>';
+}).join("");
+
+const regions = {
+hoenn: [
+["Lavaridge", "",
+"Water Spout + Helping Hand\n" +
+"\tvs. Houndoom/Lvl.85 Arcanine, Hyper Voice\n" +
+"\t\tVery low chance to 4-turn, heal if Blastoise is chipped"],
+["Dewford", "",
+"Water Spout + Blizzard"],
+["Fortree", "",
+"Water Spout + Explosion into Eruption + Hyper Voice\n" +
+"\tvs. Swellow;\n" +
+"\t\tT1: Fake Out [Target Swellow] + Explosion\n" +
+"\t\tT2: Blizzard + Hyper Voice"],
+["Mauville", "",
+"Eruption + Dragon Claw\n" +
+"\tvs. Zebstrika, switch out Garchomp into Hyper Voice\n" +
+"\tHeal afterwards"],
+["Rustboro", "",
+"Water Spout + Assurance"],
+["Petalburg", "[Recommended 28+ HP/Def Vanilluxe]",
+"Lead Blastoise and Weezing\n" +
+"\tvs. Stantler/Blissey;\n" +
+"\t\tT1: Water Spout + Explosion\n" +
+"\t\tT2: Eruption + Hyper Voice\n" +
+"\tvs. Spinda;\n" +
+"\t\tT1: Water Spout + Explosion\n" +
+"\t\tT2: Blizzard + Earthquake\n" +
+"\tvs. Chansey;\n" +
+"\t\tT1: Water Spout + Explosion\n" +
+"\t\tT2: Eruption + Blizzard\n" +
+"\tvs. Kecleon;\n" +
+"\t\tT1: Water Spout + Explosion\n" +
+"\t\tT2: Earthquake + Hyper Voice\n" +
+"\tHeal afterwards"]
+],
+
+kanto: [
+["Vermilion", "",
+"Eruption + Dragon Claw\n" +
+"\tvs. Politoed;\n" +
+"\t\tT1: Eruption + Earthquake\n" +
+"\t\tT2: Blizzard + Earthquake\n" +
+"\tHeal if Typhlosion has fainted"],
+["Celadon", "",
+"Water Spout + Explosion then Eruption + Hyper Voice\n" +
+"\tvs. Victreebel, follow up with Eruption + Dragon Claw instead"],
+["Saffron", "",
+"Eruption + Dragon Claw\n" +
+"\tvs. Espeon/Wobbuffet;\n" +
+"\t\tT1: Eruption + Earthquake\n" +
+"\t\tT2: Hyper Voice + Earthquake\n" +
+"\tHeal afterwards"],
+["Pewter", "[Requires Lonely Garchomp]",
+"Lead with Blastoise and Weezing\n" +
+"\tvs. Golem/Toxicroak, use Water Spout + Assurance\n" +
+"\tvs. Ludicolo/Aerodactyl;\n" +
+"\t\tT1: Water Spout + Explosion\n" +
+"\t\tT2: Hyper Voice + Earthquake\n" +
+"\tvs. Swampert;\n" +
+"\t\tT1: Water Spout + Explosion\n" +
+"\t\tT2: Eruption + Hyper Voice\n" +
+"\tHeal if Weezing has fainted",
+"Optional"],
+["Cerulean", "[Requires Lonely Garchomp]",
+"Sunny Day + Explosion then Eruption + Hyper Voice\n" +
+"\tHeal afterwards",
+"Optional"]
+],
+
+sinnoh: [
+["Sunyshore", "",
+"Water Spout + Hyper Voice\n" +
+"\tvs. Jolteon, Water Spout + Helping Hand\n" +
+"\tvs. Lanturn, X.Special [On Togekiss] + Hyper Voice"],
+["Veilstone", "",
+"Eruption + Helping Hand\n" +
+"\tvs. Infernape, X.Special [On Togekiss] + Hyper Voice, then Eruption\n" +
+"\tvs. Mienshao, Incinerate + Hyper Voice\n" +
+"\tHeal if Typhlosion is chipped"],
+["Eterna", "",
+"Eruption + Hyper Voice\n" +
+"\tvs. Ninetales;\n" +
+"\t\tT1: Eruption + Hyper Voice\n" +
+"\t\tT2: Eruption + switch Togekiss into Weezing Assurance\n" +
+"\tvs. Whimsicott;\n" +
+"\t\tT1: Eruption + switch Togekiss into Weezing\n" +
+"\t\tT2: Eruption + Incinerate^Weezing"],
+["Oreburgh", "",
+"Water Spout + Assurance [Target Cradily]\n" +
+"\tvs. Probopass;\n" +
+"\t\tT1: Water Spout + switch Weezing into Vanilluxe\n" +
+"\t\tT2: Water Spout + Blizzard\n" +
+"\tHeal if Weezing is fainted"],
+["Pastoria", "",
+"Fake Out [Target Sharpedo] + Explosion into Hyper Voice + Earthquake\n" +
+"\tHeal if Garchomp is chipped"]
+],
+
+johto: [
+["Cianwood", "",
+"Hyper Voice + Earthquake\n" +
+"\tvs. Granbull lead;\n" +
+"\t\tT1: Hyper Voice + X.Special [On Togekiss]\n" +
+"\t\tT2: Hyper Voice + Earthquake"],
+["Goldenrod", "[Garchomp first slot and Togekiss second slot]",
+"Earthquake + Hyper Voice\n" +
+"\tSub Typhlosion if Garchomp faints\n" +
+"\tHeal afterwards"],
+["Olivine", "",
+"Eruption + Assurance\n" +
+"\tvs. Metagross;\n" +
+"\t\tT1: Eruption + X.Special [On Typhlosion]\n" +
+"\t\tT2: Eruption + Assurance"],
+["Violet", "",
+"Water Spout + Blizzard\n" +
+"\tvs. Pidgeot;\n" +
+"\t\tT1: X.Speed [On Vanilluxe] + Blizzard\n" +
+"\t\tT2: Water Spout + Blizzard\n" +
+"\tvs. Zapdos, Water Spout + Ice Beam [Target Any]"],
+["Azalea", "",
+"Eruption + Dragon Claw\n" +
+"\tvs. Scyther, Eruption + Incinerate^Garchomp\n" +
+"\tvs. Ledian, Eruption + switch Garchomp into Blastoise Water Spout\n" +
+"\tvs. Beedrill;\n" +
+"\t\tT1: Eruption + Earthquake\n" +
+"\t\tT2: Flamethrower + Earthquake\n" +
+"\t\tT3: X.Attack [On Garchomp] + Earthquake",
+"Optional"],
+["Blackthorn", "",
+"Water Spout + Explosion then Hyper Voice + Blizzard\n" +
+"\tvs. Blastoise, Fake Out [Target Blastoise]\n" +
+"\tHeal Afterwards"],
+["Mahogany", "[Requires Lonely Garchomp]",
+"Lead Weezing and Garchomp\n" +
+"\tvs. Articuno/Walrein;\n" +
+"\t\tT1: Explosion + Dragon Claw [Target Articuno/Walrein]\n" +
+"\t\tT2: Eruption + Hyper Voice\n" +
+"\tvs. Froslass;\n" +
+"\t\tT1: Explosion + Sunny Day\n" +
+"\t\tT2: Eruption + Water Spout\n" +
+"\tvs. Glalie;\n" +
+"\t\tT1: Explosion, switch Garchomp into Blastoise\n" +
+"\t\tT2: Eruption + Earthquake\n" +
+"\t\tT3: Hyper Voice + Earthquake\n" +
+"\tvs. Mamoswine;\n" +
+"\t\tT1: Explosion + Dragon Claw [Target Mamoswine]\n" +
+"\t\tT2: Water Spout + Eruption\n" +
+"\tHeal afterwards"]
+],
+
+unova: [
+["Striaton", "",
+"\tvs. Chili\n" +
+"\t\tHyper Voice + Water Spout\n" +
+"\tvs. Cilan\n" +
+"\t\tEruption + Hyper Voice\n" +
+"\tvs. Cress\n" +
+"\t\tEruption + Hyper Voice\n" +
+"\t\tvs. Floatzel;\n" +
+"\t\t\tT1: Hyper Voice, switch Typhlosion into Vanilluxe\n" +
+"\t\t\tT2: Hyper Voice + Hyper Voice^Vanilluxe"],
+["Nimbasa", "",
+"Water Spout + Explosion into Eruption + Hyper Voice\n" +
+"\tvs. Galvantula/Emolga;\n" +
+"\t\tT1: Fake Out [Target Galvantula/Emolga] + Explosion\n" +
+"\t\tT2: Swift + Hyper Voice\n" +
+"\tHeal afterwards"],
+["Mistralton", "",
+"Water Spout + Blizzard\n" +
+"\tvs. Unfezant;\n" +
+"\t\tT1: Water Spout + Blizzard\n" +
+"\t\tT2: Water Spout + X.Special [On Blastoise]"],
+["Opelucid", "",
+"Eruption + Blizzard\n" +
+"\tIf Emboar survives and KOs Vanilluxe, send out Blastoise Blizzard^Blastoise\n" +
+"\tIf Lapras survives and KOs Typhlosion, send out Garchomp Earthquake\n" +
+"\tIf Samurott survives and KOs Typhlosion, send out Togekiss Hyper Voice\n" +
+"\tHeal if needed"],
+["Driftveil", "",
+"Water Spout + Rain Dance\n" +
+"\tvs. Sableye;\n" +
+"\t\tT1: Explosion\n" +
+"\t\tT2: Hyper Voice + Eruption / Blizzard / Earthquake\n" +
+"\tvs. Torterra, Assurance\n" +
+"\tHeal if needed"],
+["Nacrene", "",
+"Water Spout + Explosion into Eruption + Hyper Voice\n" +
+"\tvs. Stantler, follow up Hyper Voice + Earthquake instead"]
+]
+};
+
+// Gyms that count as more than one gym (3 leaders) for numbering purposes.
+const gymWeights = { "Striaton": 3 };
+
+function makeGyms(region, gyms) {
+  const container = document.getElementById(region + "List");
+
+  container.innerHTML = gyms.map(function(g) {
+    const cityName = g[0];
+    const headerNote = g[1];
+    const bodyText = g[2];
+    const badgeLabel = g[3] || "";
+    const weight = gymWeights[cityName] || 1;
+
+    const mapImg = '<img src="images/' + cityName + '.png" alt="' + cityName + '" class="town-map-img" data-step="0" onerror="handleImgFallback(this, \'' + cityName + '\', [\'png\',\'gif\',\'gif\'])">';
+    const title = '<h3><span class="gym-num"></span> ' + cityName + '</h3>';
+    const badge = badgeLabel ? '<span class="badge optional-badge">' + badgeLabel + '</span>' : '';
+    const body = '<div class="content">' + formatWalkthrough(bodyText) + '</div>';
+
+    return '<details class="gym card" data-weight="' + weight + '" open>' +
+      '<summary>' + title + badge +
+        (headerNote ? '<span class="header-note">' + headerNote + '</span>' : '') +
+      '</summary>' +
+      mapImg + body +
+    '</details>';
+  }).join("");
+}
+
+Object.entries(regions).forEach(function(entry) {
+  makeGyms(entry[0], entry[1]);
+});
+
+function renumberGyms() {
+  let n = 1;
+  document.querySelectorAll("details.gym").forEach(function(d) {
+    const label = d.querySelector(".gym-num");
+    if (!d.open) {
+      label.textContent = "–";
+      return;
+    }
+    label.textContent = n + ".";
+    n += parseInt(d.dataset.weight || "1", 10);
+  });
+}
+
+document.querySelectorAll("details.gym").forEach(function(d) {
+  d.addEventListener("toggle", renumberGyms);
+});
+
+renumberGyms();
+</script>
+</body>
+</html>
