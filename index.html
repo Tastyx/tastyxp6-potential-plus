@@ -233,6 +233,12 @@ details.gym[open] > summary {margin-bottom:6px;}
 .vs-chili {background:#4a1f22;border-left:5px solid #e8484f;}
 .vs-cilan {background:#1f4025;border-left:5px solid #50c878;}
 .vs-cress {background:#1d3358;border-left:5px solid #4a90f0;}
+.vs-head {cursor:pointer;}
+.vs-head::before {content:"▶ ";color:var(--blue);font-size:12pt;}
+.vs-group:not(.vs-collapsed) > .vs-head::before {content:"▼ ";}
+.vs-group.vs-collapsed > :not(.vs-head) {display:none;}
+.vs-solve {margin-left:14px;}
+.vs-sub {margin-left:14px;background:rgba(255,255,255,0.07);}
 .trainer-tag {
   display:inline-block;
   color:#101722;
@@ -328,7 +334,6 @@ a {color:var(--blue)}
 <h2>Run requirements</h2>
 <div class="card">
 <span class="badge requirement">Important</span>
-<p>Requires Fly Ocarina or Azalea.</p>
 <p>Garchomp requires Lonely Nature for certain gym strategies.</p>
 </div>
 </section>
@@ -547,7 +552,12 @@ function formatWalkthrough(text) {
   let html = "";
   let inGroup = false;
   let inGrid = false;
+  let inSub = false;
   let vsCount = 0;
+
+  // Splits "vs. [T3: ]Name: play" or "vs. [T3: ]Name;" into a header and an optional inline solve.
+  // A leading "T#:" label stays in the header so it shows next to the sprites.
+  const headRegex = /^(vs\.\s*(?:T\d+:\s*)?[^:;]*)[:;]?\s*(.*)$/;
 
   lines.forEach(function(rawLine) {
     const trimmed = rawLine.trim();
@@ -568,6 +578,9 @@ function formatWalkthrough(text) {
       level = 1;
     }
 
+    // A nested variant box stays open only for lines indented deeper than its "vs." line.
+    if (inSub && level < 3) { html += "</div>"; inSub = false; }
+
     // A "vs." line at the first indent level starts a new container.
     // Consecutive containers share one side-by-side grid. Deeper-indented lines
     // stay inside their container; any other first-level line closes the grid.
@@ -587,6 +600,37 @@ function formatWalkthrough(text) {
     } else if (level <= 1) {
       if (inGroup) { html += "</div>"; inGroup = false; }
       if (inGrid) { html += "</div>"; inGrid = false; }
+    }
+
+    // Every Pokémon variant shows only the "vs." name and sprite as a clickable header.
+    // Any inline play on the same line becomes the first revealed solve.
+    // Gym leaders (Chili, Cilan, Cress) are not Pokémon, so they stay open and are not collapsible.
+    const isLeader = /^vs\.\s*(Chili|Cilan|Cress)\b/i.test(trimmed);
+    if (isVs && !isLeader) {
+      const parts = trimmed.match(headRegex);
+      const head = parts[1].trim();
+      const rest = parts[2].trim();
+
+      let headHtml = highlightLineTokens(head, true);
+      headHtml = headHtml.replace(/^vs\. TRIAL\b/, 'vs. <span class="trial-tag">TRIAL</span>');
+
+      html += '<div class="wt-line vs-head ' + indentClass + '">' + headHtml + '</div>';
+      if (rest) html += '<div class="wt-line vs-solve">' + highlightLineTokens(rest, true) + '</div>';
+      return;
+    }
+
+    // Nested Pokémon variants are also click-to-reveal.
+    const isSubVs = level === 2 && /^vs\./i.test(trimmed) && !isLeader;
+    if (isSubVs) {
+      const parts = trimmed.match(headRegex);
+      const head = parts[1].trim();
+      const rest = parts[2].trim();
+
+      html += '<div class="vs-group vs-sub">';
+      inSub = true;
+      html += '<div class="wt-line vs-head">' + highlightLineTokens(head, true) + '</div>';
+      if (rest) html += '<div class="wt-line vs-solve">' + highlightLineTokens(rest, true) + '</div>';
+      return;
     }
 
     if (/\bchange channel\b/i.test(trimmed)) {
@@ -614,6 +658,7 @@ function formatWalkthrough(text) {
     }
   });
 
+  if (inSub) html += "</div>";
   if (inGroup) html += "</div>";
   if (inGrid) html += "</div>";
   return '<div class="walkthrough-lines">' + html + '</div>';
@@ -645,7 +690,7 @@ const regions = {
 hoenn: [
 ["Lavaridge", "",
 "Water Spout + Helping Hand\n" +
-"\tvs. Houndoom/Lvl.85 Arcanine, Hyper Voice\n" +
+"\tvs. Houndoom/Lvl.85 Arcanine: Hyper Voice\n" +
 "\t\tVery low chance to 4-turn, heal if Blastoise is chipped"],
 ["Dewford", "",
 "Water Spout + Blizzard"],
@@ -656,23 +701,21 @@ hoenn: [
 "\t\tT2: Blizzard + Hyper Voice"],
 ["Mauville", "",
 "Eruption + Dragon Claw\n" +
-"\tvs. Zebstrika, switch out Garchomp into Hyper Voice\n" +
+"\tvs. Zebstrika;\n" +
+"\t\tT1: switch out Garchomp into Hyper Voice\n" +
 "\tHeal afterwards"],
 ["Rustboro", "",
 "Water Spout + Assurance"],
 ["Petalburg", "[Recommended 28+ HP/Def Vanilluxe]",
 "Lead Blastoise and Weezing\n" +
+"\tT1: Water Spout + Explosion\n" +
 "\tvs. Stantler/Blissey;\n" +
-"\t\tT1: Water Spout + Explosion\n" +
 "\t\tT2: Eruption + Hyper Voice\n" +
 "\tvs. Spinda;\n" +
-"\t\tT1: Water Spout + Explosion\n" +
 "\t\tT2: Blizzard + Earthquake\n" +
 "\tvs. Chansey;\n" +
-"\t\tT1: Water Spout + Explosion\n" +
 "\t\tT2: Eruption + Blizzard\n" +
 "\tvs. Kecleon;\n" +
-"\t\tT1: Water Spout + Explosion\n" +
 "\t\tT2: Earthquake + Hyper Voice\n" +
 "\tHeal afterwards"]
 ],
@@ -686,7 +729,7 @@ kanto: [
 "\tHeal if Typhlosion has fainted"],
 ["Celadon", "",
 "Water Spout + Explosion then Eruption + Hyper Voice\n" +
-"\tvs. Victreebel, follow up with Eruption + Dragon Claw instead"],
+"\tvs. Victreebel: follow up with Eruption + Dragon Claw instead"],
 ["Saffron", "",
 "Eruption + Dragon Claw\n" +
 "\tvs. Espeon/Wobbuffet;\n" +
@@ -695,7 +738,8 @@ kanto: [
 "\tHeal afterwards"],
 ["Pewter", "[Requires Lonely Garchomp]",
 "Lead with Blastoise and Weezing\n" +
-"\tvs. Golem/Toxicroak, use Water Spout + Assurance\n" +
+"\tvs. Golem/Toxicroak;\n" +
+"\t\tT1: Water Spout + Assurance\n" +
 "\tvs. Ludicolo/Aerodactyl;\n" +
 "\t\tT1: Water Spout + Explosion\n" +
 "\t\tT2: Hyper Voice + Earthquake\n" +
@@ -713,12 +757,12 @@ kanto: [
 sinnoh: [
 ["Sunyshore", "",
 "Water Spout + Hyper Voice\n" +
-"\tvs. Jolteon, Water Spout + Helping Hand\n" +
-"\tvs. Lanturn, X.Special [On Togekiss] + Hyper Voice"],
+"\tvs. Jolteon: Water Spout + Helping Hand\n" +
+"\tvs. Lanturn: X.Special [On Togekiss] + Hyper Voice"],
 ["Veilstone", "",
 "Eruption + Helping Hand\n" +
-"\tvs. Infernape, X.Special [On Togekiss] + Hyper Voice, then Eruption\n" +
-"\tvs. Mienshao, Incinerate + Hyper Voice\n" +
+"\tvs. Infernape: X.Special [On Togekiss] + Hyper Voice, then Eruption\n" +
+"\tvs. Mienshao: Incinerate + Hyper Voice\n" +
 "\tHeal if Typhlosion is chipped"],
 ["Eterna", "",
 "Eruption + Hyper Voice\n" +
@@ -735,7 +779,9 @@ sinnoh: [
 "\t\tT2: Water Spout + Blizzard\n" +
 "\tHeal if Weezing is fainted"],
 ["Pastoria", "",
-"Fake Out [Target Sharpedo] + Explosion into Hyper Voice + Earthquake\n" +
+"\tvs. Sharpedo;\n" +
+"\t\tT1: Fake Out [Target Sharpedo] + Explosion\n" +
+"\t\tT2: Hyper Voice + Earthquake\n" +
 "\tHeal if Garchomp is chipped"]
 ],
 
@@ -748,31 +794,35 @@ johto: [
 ["Goldenrod", "[Garchomp first slot and Togekiss second slot]",
 "Earthquake + Hyper Voice\n" +
 "\tSub Typhlosion if Garchomp faints\n" +
-"\tHeal afterwards"],
+"\tPC heal afterwards"],
 ["Olivine", "",
 "Eruption + Assurance\n" +
 "\tvs. Metagross;\n" +
-"\t\tT1: Eruption + X.Special [On Typhlosion]\n" +
-"\t\tT2: Eruption + Assurance"],
+"\t\tT1: Eruption + X.Special^Weezing [On Typhlosion]\n" +
+"\t\tT2: Eruption + Assurance\n" +
+"\tPC heal if Weezing is fainted"],
 ["Violet", "",
 "Water Spout + Blizzard\n" +
 "\tvs. Pidgeot;\n" +
 "\t\tT1: X.Speed [On Vanilluxe] + Blizzard\n" +
 "\t\tT2: Water Spout + Blizzard\n" +
-"\tvs. Zapdos, Water Spout + Ice Beam [Target Any]"],
+"\tvs. Zapdos: Water Spout + Ice Beam [Target Any]"],
 ["Azalea", "",
 "Eruption + Dragon Claw\n" +
-"\tvs. Scyther, Eruption + Incinerate^Garchomp\n" +
-"\tvs. Ledian, Eruption + switch Garchomp into Blastoise Water Spout\n" +
+"\tvs. Scyther;\n" +
+"\t\tT1: Eruption + Incinerate^Garchomp\n" +
+"\tvs. Ledian;\n" +
+"\t\tT1: Eruption + switch Garchomp into Blastoise Water Spout\n" +
 "\tvs. Beedrill;\n" +
 "\t\tT1: Eruption + Earthquake\n" +
 "\t\tT2: Flamethrower + Earthquake\n" +
-"\t\tT3: X.Attack [On Garchomp] + Earthquake",
+"\t\tT3: X.Attack [On Garchomp] + Earthquake\n" +
+"\tChange Channel afterwards to TP",
 "Optional"],
 ["Blackthorn", "",
 "Water Spout + Explosion then Hyper Voice + Blizzard\n" +
-"\tvs. Blastoise, Fake Out [Target Blastoise]\n" +
-"\tHeal Afterwards"],
+"\tvs. Blastoise: Fake Out [Target Blastoise]\n" +
+"\tPC heal afterwards"],
 ["Mahogany", "[Requires Lonely Garchomp]",
 "Lead Weezing and Garchomp\n" +
 "\tvs. Articuno/Walrein;\n" +
@@ -788,7 +838,7 @@ johto: [
 "\tvs. Mamoswine;\n" +
 "\t\tT1: Explosion + Dragon Claw [Target Mamoswine]\n" +
 "\t\tT2: Water Spout + Eruption\n" +
-"\tHeal afterwards"]
+"\tPC heal afterwards"]
 ],
 
 unova: [
@@ -798,16 +848,13 @@ unova: [
 "\tvs. Cilan\n" +
 "\t\tEruption + Hyper Voice\n" +
 "\tvs. Cress\n" +
-"\t\tEruption + Hyper Voice\n" +
-"\t\tvs. Floatzel;\n" +
-"\t\t\tT1: Hyper Voice, switch Typhlosion into Vanilluxe\n" +
-"\t\t\tT2: Hyper Voice + Hyper Voice^Vanilluxe"],
+"\t\tEarthquake + Hyper Voice"],
 ["Nimbasa", "",
 "Water Spout + Explosion into Eruption + Hyper Voice\n" +
 "\tvs. Galvantula/Emolga;\n" +
 "\t\tT1: Fake Out [Target Galvantula/Emolga] + Explosion\n" +
 "\t\tT2: Swift + Hyper Voice\n" +
-"\tHeal afterwards"],
+"\tPC heal afterwards"],
 ["Mistralton", "",
 "Water Spout + Blizzard\n" +
 "\tvs. Unfezant;\n" +
@@ -818,17 +865,17 @@ unova: [
 "\tIf Emboar survives and KOs Vanilluxe, send out Blastoise Blizzard^Blastoise\n" +
 "\tIf Lapras survives and KOs Typhlosion, send out Garchomp Earthquake\n" +
 "\tIf Samurott survives and KOs Typhlosion, send out Togekiss Hyper Voice\n" +
-"\tHeal if needed"],
+"\tPC heal if needed"],
 ["Driftveil", "",
 "Water Spout + Rain Dance\n" +
 "\tvs. Sableye;\n" +
 "\t\tT1: Explosion\n" +
 "\t\tT2: Hyper Voice + Eruption / Blizzard / Earthquake\n" +
-"\tvs. Torterra, Assurance\n" +
-"\tHeal if needed"],
+"\tvs. Torterra: Assurance\n" +
+"\tPC heal if needed"],
 ["Nacrene", "",
 "Water Spout + Explosion into Eruption + Hyper Voice\n" +
-"\tvs. Stantler, follow up Hyper Voice + Earthquake instead"]
+"\tvs. Stantler: follow up Hyper Voice + Earthquake instead"]
 ]
 };
 
@@ -881,6 +928,22 @@ document.querySelectorAll("details.gym").forEach(function(d) {
 });
 
 renumberGyms();
+
+// Set to true to show every solve by default.
+const variantsStartOpen = false;
+
+document.querySelectorAll(".vs-group").forEach(function(g) {
+  // Only boxes with a clickable header (Pokémon variants) start collapsed.
+  if (g.querySelector(":scope > .vs-head") && !variantsStartOpen) {
+    g.classList.add("vs-collapsed");
+  }
+});
+
+document.addEventListener("click", function(e) {
+  const head = e.target.closest(".vs-head");
+  if (!head) return;
+  head.parentElement.classList.toggle("vs-collapsed");
+});
 </script>
 </body>
 </html>
